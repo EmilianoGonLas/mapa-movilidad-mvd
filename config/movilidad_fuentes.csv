@@ -1,0 +1,8 @@
+clave,dataset,url
+horarios,horarios-de-omnibus-urbanos-por-parada-stm,https://datos-abiertos.montevideo.gub.uy/uptu_pasada_variante.zip
+recargas,locales-de-recarga-del-stm,https://datos-abiertos.montevideo.gub.uy/Locales_recargas_stm.zip
+viajes,intendencia-montevideo-viajes-realizados-en-los-omnibus-del-sistema-de-transporte-metropolitano,https://ckan-data.montevideo.gub.uy/dataset/1205fc5c-b1b5-4478-b43e-c7411949ff15/resource/d344f4fa-4cf7-4865-a29d-b1badf56dc86/download/viajes_noviembre_de_2026.zip
+velocidad,intendencia-montevideo-velocidad-promedio-vehicular-en-las-principales-avenidas-de-montevideo1,https://ckan-data.montevideo.gub.uy/dataset/d1f03efc-cf65-40cb-9426-9f5f63798648/resource/d96cd756-7d24-4c0c-ba1f-35e8d6163bbf/download/velocidad_promedio_noviembre_2026.zip
+conteo,intendencia-montevideo-conteo-vehicular-en-las-principales-avenidas-de-montevideo,https://ckan-data.montevideo.gub.uy/dataset/a2b2243b-358f-4f03-b7bc-0a32c25ed10c/resource/41cec958-71f1-42e9-8066-cebc3f32dd2b/download/conteo_noviembre_2026.zip
+ciclovia,intendencia-montevideo-conteo-ciclovia,https://ckan-data.montevideo.gub.uy/dataset/15a3de29-2353-4d5f-9bae-e1617fa9e974/resource/cbf468d7-90f9-4037-bfa9-313dbceaf8ac/download/conteo_ciclovia_2026.csv
+siniestros,intendencia-montevideo-base-anual-de-personas-lesionadas-en-siniestros-de-transito,https://ckan-data.montevideo.gub.uy/dataset/d8b39296-5fcf-4a8e-ac9f-d02a24698b97/resource/f1157e84-9577-4d8f-b2f3-92c1d720ae93/download/siniestros2022.csv

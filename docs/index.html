@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Montevideo en movimiento · mapa de transporte</title>
+<meta name="description" content="Mapa interactivo en 3D con datos abiertos de transporte de la Intendencia de Montevideo: ómnibus según horario, boletos por parada y hora, tránsito en avenidas, bicicleta y siniestros.">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css?v=20261219">
+</head>
+<body>
+
+<div id="map" aria-label="Mapa de transporte de Montevideo"></div>
+<div class="vineta" aria-hidden="true"></div>
+
+<div id="intro" role="status">
+  <div class="intro-logo">
+    <span class="anillo"></span><span class="anillo a2"></span><span class="anillo a3"></span>
+  </div>
+  <p>Poniendo la ciudad en movimiento…</p>
+</div>
+
+<header id="cabecera">
+  <div class="marca">
+    <span class="vivo" title="Horarios del día"></span>
+    <div>
+      <h1>Montevideo <em>en movimiento</em></h1>
+      <p id="actualizado">Datos abiertos de la Intendencia · cargando…</p>
+    </div>
+    <a class="otro-mapa" href="https://emilianogonlas.github.io/mapa-ambiental-mvd/">Mapa ambiental →</a>
+    <button id="cab-plegar" aria-expanded="true" aria-controls="kpis" title="Achicar o agrandar el resumen" aria-label="Achicar o agrandar el resumen"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <div id="kpis">
+    <article class="kpi" data-capa="buses" data-corto="Ómnibus">
+      <span class="kpi-et">Ómnibus en la calle</span>
+      <span class="kpi-val"><b id="kpi-buses">–</b></span>
+      <span class="kpi-pie" id="kpi-buses-pie">según el horario</span>
+    </article>
+    <article class="kpi" data-capa="paradas" data-corto="Boletos/h">
+      <span class="kpi-et">Boletos a esta hora</span>
+      <span class="kpi-val"><b id="kpi-boletos">–</b><small>/h</small></span>
+      <span class="kpi-pie" id="kpi-boletos-pie">promedio de un día hábil</span>
+    </article>
+    <article class="kpi" data-capa="transito" data-corto="Avenidas">
+      <span class="kpi-et">Velocidad en avenidas</span>
+      <span class="kpi-val"><b id="kpi-vel">–</b><small>km/h</small></span>
+      <span class="kpi-pie" id="kpi-vel-pie">promedio de los sensores</span>
+    </article>
+    <article class="kpi" data-capa="bicicircuitos" data-corto="Bicis">
+      <span class="kpi-et">Bicis por día</span>
+      <span class="kpi-val"><b id="kpi-bici">–</b></span>
+      <span class="kpi-pie" id="kpi-bici-pie">ciclovía, día hábil</span>
+    </article>
+  </div>
+</header>
+
+<aside id="panel">
+  <button id="panel-tirador" aria-expanded="true" aria-controls="capas">
+    <span>Capas</span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <div id="capas"></div>
+  <footer class="fuente">
+    Fuente: <a href="https://catalogodatos.gub.uy/dataset/?organization=intendencia-montevideo&groups=transporte" target="_blank" rel="noopener">Catálogo de Datos Abiertos · Intendencia de Montevideo, grupo Transporte</a>.
+    Los ómnibus se mueven según el horario teórico publicado, no por GPS. Boletos y tránsito son promedios de los días hábiles del último mes publicado.
+  </footer>
+</aside>
+
+<nav id="camara" aria-label="Controles de vista">
+  <button id="btn-giro" class="activo" title="Girar la ciudad" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="btn-3d" class="activo" title="Vista 3D / 2D" aria-pressed="true">3D</button>
+  <button id="btn-centro" title="Volver a Montevideo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</nav>
+
+<div id="reloj" role="group" aria-label="Hora del día">
+  <button id="r-play" title="Reproducir el día" aria-label="Reproducir el día"></button>
+  <div class="r-hora">
+    <b id="r-texto">--:--</b>
+    <select id="r-dia" aria-label="Tipo de día">
+      <option value="1">Día hábil</option>
+      <option value="2">Sábado</option>
+      <option value="3">Domingo</option>
+    </select>
+  </div>
+  <div class="r-pista">
+    <svg id="r-perfil" viewBox="0 0 240 32" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <input type="range" id="r-rango" min="0" max="1439" step="1" value="720" aria-label="Hora del día">
+    <div class="r-marcas"><span>0 h</span><span>6</span><span>12</span><span>18</span><span>24 h</span></div>
+  </div>
+  <button id="r-ahora" title="Volver a la hora actual"><i></i>Ahora</button>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="app.js?v=20261219b"></script>
+</body>
+</html>
