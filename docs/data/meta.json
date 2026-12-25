@@ -1,29 +1,16 @@
 {
-  "actualizado": "2026-12-24 13:42",
+  "actualizado": "2026-12-25 13:44",
   "zona_horaria": "America/Montevideo",
   "capas": {
-    "buses_1": {
-      "ok": true,
-      "n": 14133,
-      "fecha_datos": null,
-      "nota": "Viajes de un día hábil"
-    },
-    "buses_2": {
-      "ok": true,
-      "n": 9268,
-      "fecha_datos": null,
-      "nota": "Viajes de un sábado"
-    },
-    "buses_3": {
-      "ok": true,
-      "n": 8605,
-      "fecha_datos": null,
-      "nota": "Viajes de un domingo"
+    "paradas_base": {
+      "ok": false,
+      "error": "no se pudo bajar https://intgis.montevideo.gub.uy/sit/php/common/datos/generar_zip2.php?nom_tab=v_uptu_paradas&tipo=gis (curl 6)"
     },
     "buses": {
-      "ok": true,
+      "ok": false,
       "nota": "Horarios teóricos por parada (se publican a diario)",
-      "fecha_datos": "2026-12-24"
+      "fecha_datos": "2026-12-24",
+      "error": "no se pudo bajar https://datos-abiertos.montevideo.gub.uy/uptu_pasada_variante.zip (curl 6)"
     },
     "viajes": {
       "ok": true,
@@ -61,16 +48,18 @@
       "nota": "Promedio de boletos por día hábil (tramos de viaje, ascensos por parada)"
     },
     "paradas": {
-      "ok": true,
+      "ok": false,
       "n": 4985,
       "fecha_datos": "2026-11-30",
-      "nota": "Paradas con boletos por día hábil y por hora"
+      "nota": "Paradas con boletos por día hábil y por hora",
+      "error": "faltan las paradas"
     },
     "recorridos": {
-      "ok": true,
+      "ok": false,
       "n": 728,
       "fecha_datos": null,
-      "nota": "Recorridos de las líneas con salidas y boletos por día hábil"
+      "nota": "Recorridos de las líneas con salidas y boletos por día hábil",
+      "error": "no se pudo bajar https://intgis.montevideo.gub.uy/sit/php/common/datos/generar_zip2.php?nom_tab=v_uptu_lsv&tipo=gis (curl 6)"
     },
     "transito": {
       "ok": false,
@@ -105,13 +94,14 @@
         34.3,
         35.3
       ],
-      "error": "no function to return from, jumping to top level"
+      "error": "no se pudo bajar https://ckan-data.montevideo.gub.uy/dataset/d1f03efc-cf65-40cb-9426-9f5f63798648/resource/72a4d01f-b7d4-4902-91a1-03c60c78e175/download/velocidad_promedio_diciembre_2026.zip (curl 6)"
     },
     "bicicircuitos": {
-      "ok": true,
+      "ok": false,
       "n": 283,
       "fecha_datos": null,
-      "nota": "Bicisendas, ciclovías y calles 30"
+      "nota": "Bicisendas, ciclovías y calles 30",
+      "error": "no se pudo bajar https://intgis.montevideo.gub.uy/sit/php/common/datos/generar_zip2.php?nom_tab=v_bi_bicicircuitos&tipo=gis (curl 6)"
     },
     "bicicletarios": {
       "ok": true,
@@ -122,7 +112,7 @@
     "bici": {
       "ok": true,
       "n": null,
-      "fecha_datos": "2026-12-23",
+      "fecha_datos": "2026-12-24",
       "nota": "Conteo de bicicletas en la ciclovía (hacia Ciudad Vieja y hacia Tres Cruces)"
     },
     "siniestros": {
